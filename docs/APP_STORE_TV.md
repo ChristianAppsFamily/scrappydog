@@ -29,3 +29,9 @@ Open `ScrappyDog.xcworkspace` → scheme **ScrappyDogTV** → Apple TV simulator
 3. Capture 1920×1080 screenshots (hangar + in-flight)
 
 No AdMob on TV (unsupported). No Remove Ads IAP on TV.
+
+## Pro unlock (content)
+
+- Free: Scrappy Dog + New York only.
+- Create App Store product `com.ChristianAppEmpire.scrappydog.pro` ($9.99) and enable it for the tvOS app (same ID as iPhone Pro).
+- Hangar shows **Unlock Pro**; locked cities/dogs prompt an upgrade alert.

@@ -16,20 +16,27 @@ import com.android.billingclient.api.QueryPurchasesParams
 
 class PurchaseController(
     context: Context,
-    private val onEntitlementsChanged: (Boolean) -> Unit,
+    private val onEntitlementsChanged: (Boolean, Boolean) -> Unit,
 ) : PurchasesUpdatedListener {
 
     companion object {
         const val REMOVE_ADS_PRODUCT_ID = "com.christianappempire.scrappydog.removeads"
-        const val FALLBACK_PRICE = "$2.99"
+        const val PRO_PRODUCT_ID = "com.christianappempire.scrappydog.pro"
+        const val REMOVE_ADS_FALLBACK = "$4.99"
+        const val PRO_FALLBACK = "$9.99"
     }
 
     private val prefs = context.getSharedPreferences("scrappy_purchases", Context.MODE_PRIVATE)
-    private var productDetails: ProductDetails? = null
+    private var removeAdsDetails: ProductDetails? = null
+    private var proDetails: ProductDetails? = null
     var adsRemoved: Boolean = prefs.getBoolean("ads_removed", false)
         private set
+    var isPro: Boolean = prefs.getBoolean("is_pro", false)
+        private set
     var lastErrorMessage: String? = null
-    var displayPrice: String = FALLBACK_PRICE
+    var displayPrice: String = REMOVE_ADS_FALLBACK
+        private set
+    var proDisplayPrice: String = PRO_FALLBACK
         private set
 
     private val billingClient = BillingClient.newBuilder(context)
@@ -43,7 +50,7 @@ class PurchaseController(
         billingClient.startConnection(object : BillingClientStateListener {
             override fun onBillingSetupFinished(result: BillingResult) {
                 if (result.responseCode == BillingClient.BillingResponseCode.OK) {
-                    queryProduct()
+                    queryProducts()
                     refreshPurchases()
                 } else {
                     lastErrorMessage = "Billing unavailable."
@@ -56,11 +63,26 @@ class PurchaseController(
         })
     }
 
+    fun purchaseRemoveAds(activity: Activity) {
+        launchPurchase(activity, removeAdsDetails)
+    }
+
+    fun purchasePro(activity: Activity) {
+        launchPurchase(activity, proDetails)
+    }
+
     fun purchase(activity: Activity) {
-        val details = productDetails
+        purchaseRemoveAds(activity)
+    }
+
+    fun restore() {
+        refreshPurchases(forceStatus = true)
+    }
+
+    private fun launchPurchase(activity: Activity, details: ProductDetails?) {
         if (details == null) {
             lastErrorMessage = "Product unavailable. Try again later."
-            onEntitlementsChanged(adsRemoved)
+            onEntitlementsChanged(adsRemoved, isPro)
             return
         }
         val productParams = BillingFlowParams.ProductDetailsParams.newBuilder()
@@ -72,23 +94,27 @@ class PurchaseController(
         billingClient.launchBillingFlow(activity, flowParams)
     }
 
-    fun restore() {
-        refreshPurchases(forceStatus = true)
-    }
-
-    private fun queryProduct() {
-        val product = QueryProductDetailsParams.Product.newBuilder()
-            .setProductId(REMOVE_ADS_PRODUCT_ID)
-            .setProductType(BillingClient.ProductType.INAPP)
-            .build()
+    private fun queryProducts() {
+        val products = listOf(
+            QueryProductDetailsParams.Product.newBuilder()
+                .setProductId(REMOVE_ADS_PRODUCT_ID)
+                .setProductType(BillingClient.ProductType.INAPP)
+                .build(),
+            QueryProductDetailsParams.Product.newBuilder()
+                .setProductId(PRO_PRODUCT_ID)
+                .setProductType(BillingClient.ProductType.INAPP)
+                .build(),
+        )
         val params = QueryProductDetailsParams.newBuilder()
-            .setProductList(listOf(product))
+            .setProductList(products)
             .build()
         billingClient.queryProductDetailsAsync(params) { result, detailsList ->
             if (result.responseCode != BillingClient.BillingResponseCode.OK) return@queryProductDetailsAsync
-            productDetails = detailsList.firstOrNull()
-            displayPrice = productDetails?.oneTimePurchaseOfferDetails?.formattedPrice ?: FALLBACK_PRICE
-            onEntitlementsChanged(adsRemoved)
+            removeAdsDetails = detailsList.firstOrNull { it.productId == REMOVE_ADS_PRODUCT_ID }
+            proDetails = detailsList.firstOrNull { it.productId == PRO_PRODUCT_ID }
+            displayPrice = removeAdsDetails?.oneTimePurchaseOfferDetails?.formattedPrice ?: REMOVE_ADS_FALLBACK
+            proDisplayPrice = proDetails?.oneTimePurchaseOfferDetails?.formattedPrice ?: PRO_FALLBACK
+            onEntitlementsChanged(adsRemoved, isPro)
         }
     }
 
@@ -100,47 +126,59 @@ class PurchaseController(
             if (result.responseCode != BillingClient.BillingResponseCode.OK) {
                 if (forceStatus) {
                     lastErrorMessage = "Unable to restore purchases."
-                    onEntitlementsChanged(adsRemoved)
+                    onEntitlementsChanged(adsRemoved, isPro)
                 }
                 return@queryPurchasesAsync
             }
-            val owned = purchases.any { purchase ->
-                purchase.products.contains(REMOVE_ADS_PRODUCT_ID) &&
-                    purchase.purchaseState == Purchase.PurchaseState.PURCHASED
+            var ownedAds = false
+            var ownedPro = false
+            purchases.forEach { purchase ->
+                if (purchase.purchaseState != Purchase.PurchaseState.PURCHASED) return@forEach
+                if (purchase.products.contains(PRO_PRODUCT_ID)) {
+                    ownedPro = true
+                    ownedAds = true
+                    if (!purchase.isAcknowledged) acknowledge(purchase)
+                }
+                if (purchase.products.contains(REMOVE_ADS_PRODUCT_ID)) {
+                    ownedAds = true
+                    if (!purchase.isAcknowledged) acknowledge(purchase)
+                }
             }
-            purchases.filter {
-                it.products.contains(REMOVE_ADS_PRODUCT_ID) &&
-                    it.purchaseState == Purchase.PurchaseState.PURCHASED &&
-                    !it.isAcknowledged
-            }.forEach { acknowledge(it) }
-            setAdsRemoved(owned)
-            if (forceStatus && !owned) {
+            setEntitlements(ownedAds, ownedPro)
+            if (forceStatus && !ownedAds && !ownedPro) {
                 lastErrorMessage = "none"
             }
-            onEntitlementsChanged(adsRemoved)
+            onEntitlementsChanged(adsRemoved, isPro)
         }
     }
 
     override fun onPurchasesUpdated(result: BillingResult, purchases: MutableList<Purchase>?) {
         when (result.responseCode) {
             BillingClient.BillingResponseCode.OK -> {
+                var ownedAds = adsRemoved
+                var ownedPro = isPro
                 purchases.orEmpty().forEach { purchase ->
-                    if (purchase.products.contains(REMOVE_ADS_PRODUCT_ID) &&
-                        purchase.purchaseState == Purchase.PurchaseState.PURCHASED
-                    ) {
+                    if (purchase.purchaseState != Purchase.PurchaseState.PURCHASED) return@forEach
+                    if (purchase.products.contains(PRO_PRODUCT_ID)) {
+                        ownedPro = true
+                        ownedAds = true
                         if (!purchase.isAcknowledged) acknowledge(purchase)
-                        setAdsRemoved(true)
+                    }
+                    if (purchase.products.contains(REMOVE_ADS_PRODUCT_ID)) {
+                        ownedAds = true
+                        if (!purchase.isAcknowledged) acknowledge(purchase)
                     }
                 }
-                onEntitlementsChanged(adsRemoved)
+                setEntitlements(ownedAds, ownedPro)
+                onEntitlementsChanged(adsRemoved, isPro)
             }
             BillingClient.BillingResponseCode.USER_CANCELED -> {
                 lastErrorMessage = "cancelled"
-                onEntitlementsChanged(adsRemoved)
+                onEntitlementsChanged(adsRemoved, isPro)
             }
             else -> {
                 lastErrorMessage = "Purchase failed. Please try again."
-                onEntitlementsChanged(adsRemoved)
+                onEntitlementsChanged(adsRemoved, isPro)
             }
         }
     }
@@ -152,8 +190,12 @@ class PurchaseController(
         billingClient.acknowledgePurchase(params) { }
     }
 
-    private fun setAdsRemoved(removed: Boolean) {
-        adsRemoved = removed
-        prefs.edit().putBoolean("ads_removed", removed).apply()
+    private fun setEntitlements(removed: Boolean, pro: Boolean) {
+        adsRemoved = removed || pro
+        isPro = pro
+        prefs.edit()
+            .putBoolean("ads_removed", adsRemoved)
+            .putBoolean("is_pro", isPro)
+            .apply()
     }
 }

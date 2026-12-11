@@ -22,6 +22,7 @@
 		7DC9AA400000000000000063 /* TVGameCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DC9AA400000000000000084 /* TVGameCatalog.swift */; };
 		7DC9AA400000000000000085 /* TVFlightViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DC9AA400000000000000086 /* TVFlightViewController.swift */; };
 		7DC9AA400000000000000087 /* TVFlightScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DC9AA400000000000000088 /* TVFlightScene.swift */; };
+		7DC9AA400000000000000089 /* TVProPurchases.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DC9AA400000000000000090 /* TVProPurchases.swift */; };
 		7DC9AA400000000000000066 /* scrappy-redesign in Resources */ = {isa = PBXBuildFile; fileRef = 7DC9AA400000000000000017 /* scrappy-redesign */; };
 /* End PBXBuildFile section */
 
@@ -45,6 +46,7 @@
 		7DC9AA400000000000000084 /* TVGameCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVGameCatalog.swift; sourceTree = "<group>"; };
 		7DC9AA400000000000000086 /* TVFlightViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVFlightViewController.swift; sourceTree = "<group>"; };
 		7DC9AA400000000000000088 /* TVFlightScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVFlightScene.swift; sourceTree = "<group>"; };
+		7DC9AA400000000000000090 /* TVProPurchases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVProPurchases.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -110,6 +112,7 @@
 				7DC9AA400000000000000084 /* TVGameCatalog.swift */,
 				7DC9AA400000000000000086 /* TVFlightViewController.swift */,
 				7DC9AA400000000000000088 /* TVFlightScene.swift */,
+				7DC9AA400000000000000090 /* TVProPurchases.swift */,
 				7DC9AA400000000000000073 /* Info.plist */,
 			);
 			path = ScrappyDogTV;
@@ -239,6 +242,7 @@
 				7DC9AA400000000000000063 /* TVGameCatalog.swift in Sources */,
 				7DC9AA400000000000000085 /* TVFlightViewController.swift in Sources */,
 				7DC9AA400000000000000087 /* TVFlightScene.swift in Sources */,
+				7DC9AA400000000000000089 /* TVProPurchases.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

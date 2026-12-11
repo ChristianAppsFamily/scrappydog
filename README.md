@@ -43,11 +43,14 @@ Play product: `com.christianappempire.scrappydog.removeads` (create in Play Cons
 
 Game assets are copied from `scrappy-redesign/` into the APK on each build.
 
-## Ads and Remove Ads (phone / tablet)
+## Ads and IAP (phone / tablet)
 
-- **iOS:** banner + interstitial; Settings → Remove Ads (`com.ChristianAppEmpire.scrappydog.removeads`). Local StoreKit: `ios/ScrappyDog.storekit`.
-- **Android:** same placement; Debug uses Google test units; Release uses live Android units. Play Billing for Remove Ads.
-- Practice flights skip interstitials. Banner hides during flight.
+- Free content: **Scrappy Dog** + **New York** (endless). Other dogs/cities need **Pro**.
+- **Remove Ads** `$4.99` — ads only (`…scrappydog.removeads`).
+- **Pro** `$9.99` — unlocks all dogs/cities **and** removes ads (`…scrappydog.pro`).
+- Settings → Flight difficulty: Easy (no NY ramp) / Normal / Hard.
+- Local StoreKit: `ios/ScrappyDog.storekit`. Practice flights skip interstitials. Banner hides during flight.
+- tvOS is ad-free; hangar gates content behind the same Pro product.
 
 ## TestFlight through Expo EAS (optional, iOS only)
 

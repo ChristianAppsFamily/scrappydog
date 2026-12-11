@@ -67,7 +67,7 @@ final class TVFlightScene: SKScene {
         let dogTexture = TVAssetStore.image(relativePath: "DogBreeds/\(dog.id)/hero0001.png")
             .map(SKTexture.init(image:))
         dogNode = SKSpriteNode(texture: dogTexture)
-        dogNode.size = CGSize(width: 110, height: 90)
+        dogNode.size = CGSize(width: 148, height: 120)
         dogNode.position = CGPoint(x: -size.width * 0.28, y: 0)
         dogNode.zPosition = 10
         addChild(dogNode)
@@ -122,7 +122,7 @@ final class TVFlightScene: SKScene {
             node.position.x -= CGFloat(280 * dt)
             if node.frame.maxX < -self.size.width * 0.6 {
                 node.removeFromParent()
-            } else if node.frame.intersects(self.dogNode.frame.insetBy(dx: 18, dy: 18)) {
+            } else if node.frame.intersects(self.dogNode.frame.insetBy(dx: 10, dy: 10)) {
                 if !self.practice {
                     self.endFlight(completed: false)
                 }

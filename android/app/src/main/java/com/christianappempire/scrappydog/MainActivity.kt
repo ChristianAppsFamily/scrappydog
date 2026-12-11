@@ -51,7 +51,7 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        purchases = PurchaseController(this) { removed ->
+        purchases = PurchaseController(this) { removed, _ ->
             runOnUiThread {
                 adsEnabled = !removed
                 if (removed) {
@@ -159,7 +159,11 @@ class MainActivity : AppCompatActivity() {
                     }
                     "purchaseRemoveAds" -> {
                         pendingPurchaseStatus = "purchased"
-                        purchases.purchase(this@MainActivity)
+                        purchases.purchaseRemoveAds(this@MainActivity)
+                    }
+                    "purchasePro" -> {
+                        pendingPurchaseStatus = "purchased"
+                        purchases.purchasePro(this@MainActivity)
                     }
                     "restorePurchases" -> {
                         pendingPurchaseStatus = "restored"
@@ -249,13 +253,18 @@ class MainActivity : AppCompatActivity() {
         val price = purchases.displayPrice
             .replace("\\", "\\\\")
             .replace("'", "\\'")
+        val proPrice = purchases.proDisplayPrice
+            .replace("\\", "\\\\")
+            .replace("'", "\\'")
         val statusJs = effectiveStatus?.let {
             "'${it.replace("\\", "\\\\").replace("'", "\\'")}'"
         } ?: "null"
         val script = """
             window.__scrappyHost = {
               adsRemoved: ${purchases.adsRemoved},
+              isPro: ${purchases.isPro},
               removeAdsPrice: '$price',
+              proPrice: '$proPrice',
               status: $statusJs
             };
             window.dispatchEvent(new CustomEvent('scrappy:host', { detail: window.__scrappyHost }));

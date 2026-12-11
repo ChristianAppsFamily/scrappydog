@@ -111,8 +111,9 @@
       <ul>
         <li>Tap or click the play area, or press <kbd>Space</kbd> or <kbd>↑</kbd>, to flap. Let go to glide down.</li>
         <li>Weave between obstacles and collect bones. A glowing bone gives you a temporary shield.</li>
-        <li>Finish a route to earn bronze. Collect 12 bones for silver or 24 for gold. Alphabet City counts apples and letters.</li>
-        <li>Practice slows the route and turns off damage and score saving. Baby Mode keeps normal speed with damage off. Use the pause button or press <kbd>Esc</kbd> any time.</li>
+        <li>New York is endless — it starts gentle and gets harder the longer you fly (unless Easy mode is on). Other cities are finite levels that get tougher as you go.</li>
+        <li>Finish a Pro city for bronze. Collect 12 bones for silver or 24 for gold. On New York, medals come from distance milestones. Alphabet City counts apples and letters.</li>
+        <li>Practice slows the route and turns off damage and score saving. Baby Mode keeps damage off. Use the pause button or press <kbd>Esc</kbd> any time.</li>
       </ul>
       <button type="submit" class="primary-button">Got it</button>
     </form>
@@ -125,12 +126,33 @@
       <label class="setting"><span>Sound effects</span><input type="checkbox" id="effects-setting" role="switch"></label>
       <label class="setting"><span>Reduced motion</span><input type="checkbox" id="motion-setting" role="switch"></label>
       <label class="setting"><span>Baby Mode <small>Collision assist</small></span><input type="checkbox" id="assist-setting" role="switch"></label>
+      <label class="setting difficulty-setting">
+        <span>Flight difficulty <small>Easy stays gentle</small></span>
+        <select id="difficulty-setting" aria-label="Flight difficulty">
+          <option value="easy">Easy</option>
+          <option value="normal" selected>Normal</option>
+          <option value="hard">Hard</option>
+        </select>
+      </label>
       <div class="iap-actions" id="iap-actions">
-        <button type="button" class="primary-button" id="remove-ads-button">Remove Ads</button>
+        <button type="button" class="primary-button" id="pro-button">Pro · Unlock all</button>
+        <button type="button" class="quiet-button" id="remove-ads-button">Remove Ads</button>
         <button type="button" class="quiet-button" id="restore-purchases-button">Restore Purchases</button>
-        <p class="iap-status" id="iap-status" hidden>Ads removed. Thanks for supporting Scrappy Dog.</p>
+        <p class="iap-status" id="iap-status" hidden>Thanks for supporting Scrappy Dog.</p>
       </div>
       <button type="submit" class="primary-button">Done</button>
+    </form>
+  </dialog>
+
+  <dialog id="upgrade-dialog" class="panel-dialog" aria-labelledby="upgrade-title">
+    <form method="dialog">
+      <h2 id="upgrade-title">Go Pro</h2>
+      <p id="upgrade-message">Unlock every city and dog with Pro. Ads stay off too.</p>
+      <div class="iap-actions">
+        <button type="button" class="primary-button" id="upgrade-pro-button">Unlock Pro</button>
+        <button type="button" class="quiet-button" id="upgrade-ads-button">Remove Ads only</button>
+        <button type="submit" class="quiet-button">Not now</button>
+      </div>
     </form>
   </dialog>
 </body>

@@ -418,6 +418,50 @@ img { display: block; max-width: 100%; }
   border-bottom: 1px solid #34485e;
 }
 .setting small { margin-left: 5px; color: var(--muted); }
+.difficulty-setting select {
+  min-width: 120px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #617a97;
+  background: #0d1e31;
+  color: var(--ink);
+  font: inherit;
+}
+.route-card.locked,
+.dog-card.locked {
+  position: relative;
+  opacity: .72;
+}
+.route-card.locked::after,
+.dog-card.locked::after {
+  content: "Pro";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #0d1e31cc;
+  color: var(--gold-light);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+.route-card .lock-badge,
+.dog-card .lock-badge {
+  position: absolute;
+  inset: auto 10px 10px auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #101d2dee;
+  color: var(--gold-light);
+  font-size: .85rem;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
 .setting input {
   appearance: none;
   position: relative;

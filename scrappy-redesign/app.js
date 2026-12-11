@@ -1,7 +1,7 @@
 import { createFlight } from "./flight.js";
 
 const routes = [
-  { id: 1, name: "New York", brief: "Collect bones along the skyline.", item: "bone" },
+  { id: 1, name: "New York", brief: "Endless skyline run — gets harder the longer you fly.", item: "bone", endless: true },
   { id: 2, name: "Los Angeles", brief: "Weave through palms and collect bones.", item: "bone" },
   { id: 3, name: "London", brief: "Fly past the clock towers after dark.", item: "bone" },
   { id: 4, name: "Hawaii", brief: "Follow the bone trail past volcanoes.", item: "bone" },
@@ -17,7 +17,9 @@ const dogs = [
   { id: 6, name: "Golden Retriever" },
 ];
 
-const storageKey = "scrappy-dog.redesign.v1";
+const FREE_ROUTE_ID = 1;
+const FREE_DOG_ID = 1;
+const storageKey = "scrappy-dog.redesign.v2";
 const medalNames = ["", "Bronze", "Silver", "Gold"];
 const byId = (id) => document.getElementById(id);
 const asset = (file) => `assets/${file}`;
@@ -35,11 +37,35 @@ const flightResults = byId("flight-results");
 const canvas = byId("flight-canvas");
 const helpDialog = byId("help-dialog");
 const settingsDialog = byId("settings-dialog");
+const upgradeDialog = byId("upgrade-dialog");
 const hudProgress = byId("route-progress");
 const removeAdsButton = byId("remove-ads-button");
+const proButton = byId("pro-button");
 const restorePurchasesButton = byId("restore-purchases-button");
+const upgradeProButton = byId("upgrade-pro-button");
+const upgradeAdsButton = byId("upgrade-ads-button");
 const iapStatus = byId("iap-status");
 const iapActions = byId("iap-actions");
+
+let hostState = {
+  adsRemoved: false,
+  isPro: false,
+  removeAdsPrice: "$4.99",
+  proPrice: "$9.99",
+  status: null,
+};
+
+function isProUnlocked() {
+  return Boolean(hostState.isPro) || Boolean(window.__scrappyDebugUnlock);
+}
+
+function isRouteFree(id) {
+  return id === FREE_ROUTE_ID || isProUnlocked();
+}
+
+function isDogFree(id) {
+  return id === FREE_DOG_ID || isProUnlocked();
+}
 
 function postHost(payload) {
   try {
@@ -56,42 +82,104 @@ function postHost(payload) {
 }
 
 function applyHostState(detail = window.__scrappyHost) {
-  if (!detail || !iapActions) return;
-  const removed = Boolean(detail.adsRemoved);
-  const price = detail.removeAdsPrice || "$2.99";
-  removeAdsButton.hidden = removed;
-  restorePurchasesButton.hidden = removed;
-  iapStatus.hidden = !removed;
-  if (!removed) {
-    removeAdsButton.textContent = `Remove Ads · ${price}`;
+  if (detail && typeof detail === "object") {
+    hostState = {
+      adsRemoved: Boolean(detail.adsRemoved),
+      isPro: Boolean(detail.isPro),
+      removeAdsPrice: detail.removeAdsPrice || "$4.99",
+      proPrice: detail.proPrice || "$9.99",
+      status: detail.status ?? null,
+    };
+  }
+  if (!iapActions) return;
+
+  const pro = isProUnlocked();
+  const adsGone = Boolean(hostState.adsRemoved) || pro;
+  const removePrice = hostState.removeAdsPrice;
+  const proPrice = hostState.proPrice;
+
+  if (proButton) {
+    proButton.hidden = pro;
+    proButton.textContent = `Pro · Unlock all · ${proPrice}`;
+    proButton.disabled = false;
+  }
+  if (removeAdsButton) {
+    removeAdsButton.hidden = adsGone;
+    removeAdsButton.textContent = `Remove Ads · ${removePrice}`;
     removeAdsButton.disabled = false;
+  }
+  if (restorePurchasesButton) {
+    restorePurchasesButton.hidden = pro && adsGone;
     restorePurchasesButton.disabled = false;
   }
-  if (detail.status === "purchased" || detail.status === "restored") {
-    iapStatus.hidden = false;
-    iapStatus.textContent = removed
-      ? "Ads removed. Thanks for supporting Scrappy Dog."
-      : "No previous purchase found.";
-  } else if (typeof detail.status === "string" && detail.status !== "cancelled" && detail.status !== "none") {
-    iapStatus.hidden = false;
-    iapStatus.textContent = detail.status;
+  if (upgradeProButton) upgradeProButton.textContent = `Unlock Pro · ${proPrice}`;
+  if (upgradeAdsButton) {
+    upgradeAdsButton.hidden = adsGone;
+    upgradeAdsButton.textContent = `Remove Ads only · ${removePrice}`;
   }
+
+  if (iapStatus) {
+    if (hostState.status === "purchased" || hostState.status === "restored") {
+      iapStatus.hidden = false;
+      iapStatus.textContent = pro
+        ? "Pro unlocked. All cities and dogs are yours."
+        : adsGone
+          ? "Ads removed. Thanks for supporting Scrappy Dog."
+          : "No previous purchase found.";
+    } else if (typeof hostState.status === "string" && hostState.status !== "cancelled" && hostState.status !== "none") {
+      iapStatus.hidden = false;
+      iapStatus.textContent = hostState.status;
+    } else if (pro) {
+      iapStatus.hidden = false;
+      iapStatus.textContent = "Pro unlocked. All cities and dogs are yours.";
+    } else if (adsGone) {
+      iapStatus.hidden = false;
+      iapStatus.textContent = "Ads removed. Thanks for supporting Scrappy Dog.";
+    } else {
+      iapStatus.hidden = true;
+    }
+  }
+
+  ensureFreeSelection();
+  renderHome();
+}
+
+function openUpgrade(reason = "content") {
+  const message = byId("upgrade-message");
+  if (message) {
+    message.textContent = reason === "dog"
+      ? "That dog is part of Pro. Unlock every dog and city for one purchase — ads stay off too."
+      : reason === "city"
+        ? "That city is part of Pro. Unlock every city and dog for one purchase — ads stay off too."
+        : "Unlock every city and dog with Pro. Ads stay off too.";
+  }
+  if (upgradeProButton) upgradeProButton.textContent = `Unlock Pro · ${hostState.proPrice}`;
+  if (upgradeAdsButton) {
+    const adsGone = Boolean(hostState.adsRemoved) || isProUnlocked();
+    upgradeAdsButton.hidden = adsGone;
+    upgradeAdsButton.textContent = `Remove Ads only · ${hostState.removeAdsPrice}`;
+  }
+  playSound("button");
+  upgradeDialog?.showModal();
 }
 
 function loadSave() {
   let saved;
   try {
-    saved = JSON.parse(localStorage.getItem(storageKey));
+    saved = JSON.parse(localStorage.getItem(storageKey))
+      ?? JSON.parse(localStorage.getItem("scrappy-dog.redesign.v1"));
   } catch {
     saved = null;
   }
+  const difficulty = ["easy", "normal", "hard"].includes(saved?.difficulty) ? saved.difficulty : "normal";
   return {
-    routeId: routes.some(({ id }) => id === saved?.routeId) ? saved.routeId : 1,
-    dogId: dogs.some(({ id }) => id === saved?.dogId) ? saved.dogId : 1,
+    routeId: routes.some(({ id }) => id === saved?.routeId) ? saved.routeId : FREE_ROUTE_ID,
+    dogId: dogs.some(({ id }) => id === saved?.dogId) ? saved.dogId : FREE_DOG_ID,
     music: saved?.music !== false,
     effects: saved?.effects !== false,
     motion: saved?.motion ?? window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     assist: saved?.assist === true,
+    difficulty,
     records: saved?.records && typeof saved.records === "object" ? saved.records : {},
   };
 }
@@ -103,6 +191,12 @@ function storeSave() {
   } catch {
     // The current session also works with storage disabled or full.
   }
+}
+
+function ensureFreeSelection() {
+  if (!isRouteFree(save.routeId)) save.routeId = FREE_ROUTE_ID;
+  if (!isDogFree(save.dogId)) save.dogId = FREE_DOG_ID;
+  storeSave();
 }
 
 let phase = "home";
@@ -233,6 +327,10 @@ for (const route of routes) {
   medal.hidden = true;
   button.append(image(cityArt(route.id, "background"), "card-sky"), image(cityArt(route.id, "midground"), "card-city"), label, medal);
   button.addEventListener("click", () => {
+    if (!isRouteFree(route.id)) {
+      openUpgrade("city");
+      return;
+    }
     save.routeId = route.id;
     renderHome();
     playSound("button");
@@ -250,6 +348,10 @@ for (const dog of dogs) {
   label.textContent = dog.name;
   button.append(image(homeDogArt(dog.id)), label);
   button.addEventListener("click", () => {
+    if (!isDogFree(dog.id)) {
+      openUpgrade("dog");
+      return;
+    }
     save.dogId = dog.id;
     renderHome();
     playSound("button");
@@ -260,6 +362,7 @@ for (const dog of dogs) {
 }
 
 function renderHome() {
+  ensureFreeSelection();
   const route = routes.find(({ id }) => id === save.routeId);
   const dog = dogs.find(({ id }) => id === save.dogId);
   const record = save.records[route.id];
@@ -271,20 +374,25 @@ function renderHome() {
   byId("pilot-name").textContent = dog.name;
   byId("route-name").textContent = route.name;
   byId("route-stats").textContent = record?.score
-    ? `Best score ${number.format(record.score)}${record.medal ? ` · ${medalNames[record.medal]}` : ""}`
+    ? `Best score ${number.format(record.score)}${record.medal ? ` · ${medalNames[record.medal]}` : ""}${record.distance ? ` · ${number.format(record.distance)} m` : ""}`
     : route.brief;
   flyButton.setAttribute("aria-label", `Fly now in ${route.name}`);
   practiceButton.setAttribute("aria-label", `Practice in ${route.name}`);
   for (const { id, name } of routes) {
     const { button, medal } = routeButtons.get(id);
     const level = save.records[id]?.medal ?? 0;
+    const locked = !isRouteFree(id);
+    button.classList.toggle("locked", locked);
     button.setAttribute("aria-pressed", String(id === save.routeId));
-    button.setAttribute("aria-label", level ? `${name}, ${medalNames[level]} medal` : name);
-    medal.hidden = level === 0;
+    button.setAttribute("aria-label", locked ? `${name}, locked — Pro` : level ? `${name}, ${medalNames[level]} medal` : name);
+    medal.hidden = level === 0 || locked;
     medal.dataset.level = level;
   }
   for (const [id, button] of dogButtons) {
+    const locked = !isDogFree(id);
+    button.classList.toggle("locked", locked);
     button.setAttribute("aria-pressed", String(id === save.dogId));
+    button.setAttribute("aria-label", locked ? `${dogs.find((d) => d.id === id).name}, locked — Pro` : dogs.find((d) => d.id === id).name);
   }
   const clears = routes.filter(({ id }) => save.records[id]?.medal > 0).length;
   byId("route-count").textContent = `${clears} of ${routes.length} cleared`;
@@ -295,16 +403,27 @@ function itemCount(count) {
   return `${number.format(count)} ${item}${count === 1 ? "" : "s"}`;
 }
 
-function updateHud({ bones, score, progress, hearts, shield = 0, speedUp = false }) {
+function updateHud({ bones, score, progress, hearts, shield = 0, speedUp = false, distance = null, wave = null, endless = false }) {
   if (!run) return;
   byId("hud-score").textContent = number.format(score);
   byId("hud-bones").textContent = itemCount(bones);
-  byId("progress-fill").style.setProperty("--progress", `${Math.round(progress * 100)}%`);
-  hudProgress.setAttribute("aria-valuenow", String(Math.round(progress * 100)));
+  if (endless) {
+    const waveProgress = Math.min(99, Math.round((wave || 1) * 8));
+    byId("progress-fill").style.setProperty("--progress", `${waveProgress}%`);
+    hudProgress.setAttribute("aria-valuenow", String(waveProgress));
+    hudProgress.setAttribute("aria-label", distance != null ? `Distance ${number.format(distance)}` : "Endless run");
+    byId("hud-surge").hidden = !speedUp;
+    byId("hud-surge").textContent = wave && wave > 1 ? `Wave ${wave}` : "Speeding up";
+  } else {
+    byId("progress-fill").style.setProperty("--progress", `${Math.round(progress * 100)}%`);
+    hudProgress.setAttribute("aria-valuenow", String(Math.round(progress * 100)));
+    hudProgress.setAttribute("aria-label", "Route progress");
+    byId("hud-surge").hidden = !speedUp;
+    byId("hud-surge").textContent = "Speeding up";
+  }
   byId("hud-hearts").textContent = hearts === null ? "" : "♥".repeat(Math.max(0, hearts));
   byId("hud-hearts").setAttribute("aria-label", hearts === null ? "Damage off" : `${hearts} hearts`);
   byId("hud-shield").hidden = shield <= 0;
-  byId("hud-surge").hidden = !speedUp;
 }
 
 function setOverlay(title, message, primary, stats = []) {
@@ -329,25 +448,41 @@ function setOverlay(title, message, primary, stats = []) {
   (primary ? flightPrimary : byId("home-button")).focus({ preventScroll: true });
 }
 
-function showResult({ completed, bones, score }) {
+function endlessMedal(distance) {
+  if (distance >= 18000) return 3;
+  if (distance >= 9000) return 2;
+  if (distance >= 3500) return 1;
+  return 0;
+}
+
+function showResult({ completed, bones, score, distance = null, endless = false }) {
   if (phase !== "running") return;
   phase = "results";
   syncMusic();
   const scored = !run.practice && !run.assist;
-  const medal = completed ? (bones >= 24 ? 3 : bones >= 12 ? 2 : 1) : 0;
+  const medal = endless
+    ? endlessMedal(distance ?? 0)
+    : completed ? (bones >= 24 ? 3 : bones >= 12 ? 2 : 1) : 0;
   const id = run.route.id;
   const previous = save.records[id] ?? {};
   const personalBest = scored && score > (previous.score ?? 0);
   if (scored) {
-    save.records[id] = { score: Math.max(score, previous.score ?? 0), medal: Math.max(medal, previous.medal ?? 0) };
+    save.records[id] = {
+      score: Math.max(score, previous.score ?? 0),
+      medal: Math.max(medal, previous.medal ?? 0),
+      distance: Math.max(distance ?? 0, previous.distance ?? 0),
+    };
     storeSave();
   }
   const mode = run.practice ? "Practice" : "Baby Mode";
-  const title = completed ? "Route cleared!" : "Flight ended";
+  const title = endless
+    ? "Flight ended"
+    : completed ? "Route cleared!" : "Flight ended";
   const message = scored
     ? personalBest ? `New personal best in ${run.route.name}.` : run.route.name
     : `${mode} · Scores are local to this flight.`;
   const stats = [["Score", number.format(score)], [run.route.item === "bone" ? "Bones" : "Pickups", number.format(bones)]];
+  if (endless && distance != null) stats.push(["Distance", `${number.format(distance)} m`]);
   if (scored && medal) stats.push(["Medal", medalNames[medal]]);
   setOverlay(title, message, "Fly again", stats);
   postHost({ type: "flightEnded", practice: Boolean(run.practice) });
@@ -356,6 +491,10 @@ function showResult({ completed, bones, score }) {
 const flight = createFlight(canvas, { onUpdate: updateHud, onFinish: showResult, onSound: playSound });
 
 async function launch(practice, { autoStart = false } = {}) {
+  if (!isRouteFree(save.routeId) || !isDogFree(save.dogId)) {
+    openUpgrade(!isRouteFree(save.routeId) ? "city" : "dog");
+    return;
+  }
   const attempt = ++launchId;
   const route = routes.find(({ id }) => id === save.routeId);
   run = { route, dog: save.dogId, practice, assist: save.assist && !practice };
@@ -366,11 +505,23 @@ async function launch(practice, { autoStart = false } = {}) {
   flightView.hidden = false;
   postHost({ type: "phase", value: "flight" });
   window.scrollTo(0, 0);
-  byId("hud-route").textContent = run.practice ? `${route.name} · Practice` : run.assist ? `${route.name} · Baby Mode` : route.name;
-  updateHud({ bones: 0, score: 0, progress: 0, hearts: practice || run.assist ? null : 3 });
+  const difficultyLabel = save.difficulty === "easy" ? " · Easy" : save.difficulty === "hard" ? " · Hard" : "";
+  byId("hud-route").textContent = run.practice
+    ? `${route.name} · Practice`
+    : run.assist
+      ? `${route.name} · Baby Mode`
+      : `${route.name}${difficultyLabel}`;
+  updateHud({ bones: 0, score: 0, progress: 0, hearts: practice || run.assist ? null : 3, endless: Boolean(route.endless) });
   setOverlay("Getting ready…", route.name, null);
   try {
-    await flight.prepare({ city: route.id, dog: run.dog, practice, assist: run.assist, reducedMotion: save.motion });
+    await flight.prepare({
+      city: route.id,
+      dog: run.dog,
+      practice,
+      assist: run.assist,
+      reducedMotion: save.motion,
+      difficulty: save.difficulty,
+    });
     if (attempt !== launchId) return;
     phase = "ready";
     if (autoStart && hostActive && !document.hidden) {
@@ -378,7 +529,12 @@ async function launch(practice, { autoStart = false } = {}) {
       return;
     }
     const controls = "Tap, click, or press Space to flap.";
-    setOverlay("Ready to fly?", practice ? `Slow flight with no damage. ${controls}` : controls, "Take off");
+    const endlessHint = route.endless ? " Endless run — survive as long as you can." : "";
+    setOverlay(
+      "Ready to fly?",
+      practice ? `Slow flight with no damage. ${controls}` : `${controls}${endlessHint}`,
+      "Take off"
+    );
   } catch (error) {
     if (attempt !== launchId) return;
     console.error(error);
@@ -417,6 +573,15 @@ function goHome() {
   renderHome();
   syncMusic();
   lastLaunchButton.focus({ preventScroll: true });
+}
+
+function requestPurchase(type) {
+  if (proButton) proButton.disabled = true;
+  if (removeAdsButton) removeAdsButton.disabled = true;
+  if (restorePurchasesButton) restorePurchasesButton.disabled = true;
+  if (upgradeProButton) upgradeProButton.disabled = true;
+  if (upgradeAdsButton) upgradeAdsButton.disabled = true;
+  postHost({ type });
 }
 
 flyButton.addEventListener("click", () => {
@@ -474,8 +639,8 @@ window.addEventListener("pageshow", resumeApp);
 window.addEventListener("scrappy:pause", pauseApp);
 window.addEventListener("scrappy:resume", resumeApp);
 window.scrappyBack = () => {
-  if (settingsDialog.open || helpDialog.open) {
-    (settingsDialog.open ? settingsDialog : helpDialog).close();
+  if (settingsDialog.open || helpDialog.open || upgradeDialog?.open) {
+    (settingsDialog.open ? settingsDialog : helpDialog.open ? helpDialog : upgradeDialog).close();
     return true;
   }
   if (phase === "home") return false;
@@ -491,7 +656,7 @@ window.scrappyFlap = () => {
   return false;
 };
 window.scrappySelect = () => {
-  if (settingsDialog.open || helpDialog.open) return false;
+  if (settingsDialog.open || helpDialog.open || upgradeDialog?.open) return false;
   if (phase === "running") {
     flight.flap();
     return true;
@@ -530,17 +695,27 @@ byId("settings-button").addEventListener("click", () => {
   applyHostState();
   settingsDialog.showModal();
 });
+proButton?.addEventListener("click", () => {
+  playSound("button");
+  requestPurchase("purchasePro");
+});
 removeAdsButton?.addEventListener("click", () => {
   playSound("button");
-  removeAdsButton.disabled = true;
-  restorePurchasesButton.disabled = true;
-  postHost({ type: "purchaseRemoveAds" });
+  requestPurchase("purchaseRemoveAds");
 });
 restorePurchasesButton?.addEventListener("click", () => {
   playSound("button");
-  removeAdsButton.disabled = true;
-  restorePurchasesButton.disabled = true;
-  postHost({ type: "restorePurchases" });
+  requestPurchase("restorePurchases");
+});
+upgradeProButton?.addEventListener("click", () => {
+  playSound("button");
+  upgradeDialog?.close();
+  requestPurchase("purchasePro");
+});
+upgradeAdsButton?.addEventListener("click", () => {
+  playSound("button");
+  upgradeDialog?.close();
+  requestPurchase("purchaseRemoveAds");
 });
 window.addEventListener("scrappy:host", (event) => applyHostState(event.detail));
 postHost({ type: "ready" });
@@ -553,6 +728,14 @@ for (const key of ["music", "effects", "motion", "assist"]) {
     document.body.classList.toggle("reduce-motion", Boolean(save.motion));
     if (key === "music") syncMusic();
     if (key === "effects" && !save.effects) stopEffects();
+    storeSave();
+  });
+}
+const difficultySetting = byId("difficulty-setting");
+if (difficultySetting) {
+  difficultySetting.value = save.difficulty;
+  difficultySetting.addEventListener("change", () => {
+    save.difficulty = difficultySetting.value;
     storeSave();
   });
 }

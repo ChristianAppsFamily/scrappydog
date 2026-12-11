@@ -5,7 +5,7 @@
   ],
   "products" : [
     {
-      "displayPrice" : "2.99",
+      "displayPrice" : "4.99",
       "familyShareable" : false,
       "internalID" : "SCRAPPYREMOVEADS001",
       "localizations" : [
@@ -17,6 +17,21 @@
       ],
       "productID" : "com.ChristianAppEmpire.scrappydog.removeads",
       "referenceName" : "Remove Ads",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "9.99",
+      "familyShareable" : false,
+      "internalID" : "SCRAPPYPRO001",
+      "localizations" : [
+        {
+          "description" : "Unlock every city and dog, and remove ads.",
+          "displayName" : "Scrappy Dog Pro",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.ChristianAppEmpire.scrappydog.pro",
+      "referenceName" : "Pro",
       "type" : "NonConsumable"
     }
   ],

@@ -55,7 +55,7 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        purchases.onEntitlementsChanged = { [weak self] removed in
+        purchases.onEntitlementsChanged = { [weak self] removed, _ in
             self?.applyAdsRemoved(removed)
         }
         purchases.start()
@@ -91,7 +91,9 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
             let practice = body["practice"] as? Bool ?? false
             adsController.showInterstitialAfterFlight(practice: practice)
         case "purchaseRemoveAds":
-            Task { await handlePurchase() }
+            Task { await handlePurchaseRemoveAds() }
+        case "purchasePro":
+            Task { await handlePurchasePro() }
         case "restorePurchases":
             Task { await handleRestore() }
         default:
@@ -160,8 +162,13 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
         pushHostState()
     }
 
-    private func handlePurchase() async {
+    private func handlePurchaseRemoveAds() async {
         let ok = await purchases.purchaseRemoveAds()
+        pushHostState(status: ok ? "purchased" : (purchases.lastErrorMessage ?? "cancelled"))
+    }
+
+    private func handlePurchasePro() async {
+        let ok = await purchases.purchasePro()
         pushHostState(status: ok ? "purchased" : (purchases.lastErrorMessage ?? "cancelled"))
     }
 
@@ -174,13 +181,18 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
         let price = purchases.removeAdsDisplayPrice
             .replacingOccurrences(of: "\\", with: "\\\\")
             .replacingOccurrences(of: "'", with: "\\'")
+        let proPrice = purchases.proDisplayPrice
+            .replacingOccurrences(of: "\\", with: "\\\\")
+            .replacingOccurrences(of: "'", with: "\\'")
         let statusJS = status.map {
             "'\($0.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "'", with: "\\'"))'"
         } ?? "null"
         let script = """
         window.__scrappyHost = {
           adsRemoved: \(purchases.adsRemoved ? "true" : "false"),
+          isPro: \(purchases.isPro ? "true" : "false"),
           removeAdsPrice: '\(price)',
+          proPrice: '\(proPrice)',
           status: \(statusJS)
         };
         window.dispatchEvent(new CustomEvent('scrappy:host', { detail: window.__scrappyHost }));
