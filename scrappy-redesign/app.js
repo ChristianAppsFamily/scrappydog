@@ -43,7 +43,13 @@ const iapActions = byId("iap-actions");
 
 function postHost(payload) {
   try {
-    window.webkit?.messageHandlers?.scrappy?.postMessage(payload);
+    if (window.webkit?.messageHandlers?.scrappy) {
+      window.webkit.messageHandlers.scrappy.postMessage(payload);
+      return;
+    }
+    if (window.ScrappyAndroid?.postMessage) {
+      window.ScrappyAndroid.postMessage(JSON.stringify(payload));
+    }
   } catch {
     // Browser preview has no native host bridge.
   }
@@ -476,6 +482,43 @@ window.scrappyBack = () => {
   if (phase === "running") pauseFlight();
   else goHome();
   return true;
+};
+window.scrappyFlap = () => {
+  if (phase === "running") {
+    flight.flap();
+    return true;
+  }
+  return false;
+};
+window.scrappySelect = () => {
+  if (settingsDialog.open || helpDialog.open) return false;
+  if (phase === "running") {
+    flight.flap();
+    return true;
+  }
+  if (phase === "ready" || phase === "paused") {
+    playFlight();
+    return true;
+  }
+  if (phase === "results") {
+    launch(run.practice, { autoStart: true });
+    return true;
+  }
+  if (phase === "home") {
+    flyButton?.click();
+    return true;
+  }
+  return false;
+};
+window.scrappySetPlatform = (platform) => {
+  document.body.classList.toggle("platform-tv", platform === "tv");
+  document.body.classList.toggle("platform-android", platform === "android");
+  document.body.classList.toggle("platform-ios", platform === "ios" || platform === "ipad");
+  if (platform === "tv") {
+    document.querySelectorAll("button, .route-card, .dog-card").forEach((node) => {
+      if (!node.hasAttribute("tabindex")) node.tabIndex = 0;
+    });
+  }
 };
 
 byId("help-button").addEventListener("click", () => {

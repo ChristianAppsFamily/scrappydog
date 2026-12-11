@@ -17,6 +17,12 @@
 		7DC9AA400000000000000043 /* AdsController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DC9AA400000000000000044 /* AdsController.swift */; };
 		7DC9AA400000000000000045 /* PurchaseController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DC9AA400000000000000046 /* PurchaseController.swift */; };
 		7DC9AA400000000000000047 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 7DC9AA400000000000000048 /* GoogleMobileAds */; };
+		7DC9AA400000000000000061 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DC9AA400000000000000071 /* AppDelegate.swift */; };
+		7DC9AA400000000000000062 /* TVHangarViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DC9AA400000000000000072 /* TVHangarViewController.swift */; };
+		7DC9AA400000000000000063 /* TVGameCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DC9AA400000000000000084 /* TVGameCatalog.swift */; };
+		7DC9AA400000000000000085 /* TVFlightViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DC9AA400000000000000086 /* TVFlightViewController.swift */; };
+		7DC9AA400000000000000087 /* TVFlightScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DC9AA400000000000000088 /* TVFlightScene.swift */; };
+		7DC9AA400000000000000066 /* scrappy-redesign in Resources */ = {isa = PBXBuildFile; fileRef = 7DC9AA400000000000000017 /* scrappy-redesign */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -32,6 +38,13 @@
 		7DC9AA400000000000000044 /* AdsController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdsController.swift; sourceTree = "<group>"; };
 		7DC9AA400000000000000046 /* PurchaseController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseController.swift; sourceTree = "<group>"; };
 		7DC9AA400000000000000049 /* ScrappyDog.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = ScrappyDog.storekit; sourceTree = "<group>"; };
+		7DC9AA400000000000000070 /* ScrappyDogTV.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ScrappyDogTV.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7DC9AA400000000000000071 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		7DC9AA400000000000000072 /* TVHangarViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVHangarViewController.swift; sourceTree = "<group>"; };
+		7DC9AA400000000000000073 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		7DC9AA400000000000000084 /* TVGameCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVGameCatalog.swift; sourceTree = "<group>"; };
+		7DC9AA400000000000000086 /* TVFlightViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVFlightViewController.swift; sourceTree = "<group>"; };
+		7DC9AA400000000000000088 /* TVFlightScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVFlightScene.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -43,6 +56,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		7DC9AA400000000000000080 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -50,6 +70,7 @@
 			isa = PBXGroup;
 			children = (
 				7DC9AA400000000000000021 /* ScrappyDog */,
+				7DC9AA400000000000000076 /* ScrappyDogTV */,
 				7DC9AA400000000000000017 /* scrappy-redesign */,
 				7DC9AA400000000000000049 /* ScrappyDog.storekit */,
 				7DC9AA400000000000000022 /* Products */,
@@ -76,8 +97,22 @@
 			isa = PBXGroup;
 			children = (
 				7DC9AA400000000000000018 /* ScrappyDog.app */,
+				7DC9AA400000000000000070 /* ScrappyDogTV.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		7DC9AA400000000000000076 /* ScrappyDogTV */ = {
+			isa = PBXGroup;
+			children = (
+				7DC9AA400000000000000071 /* AppDelegate.swift */,
+				7DC9AA400000000000000072 /* TVHangarViewController.swift */,
+				7DC9AA400000000000000084 /* TVGameCatalog.swift */,
+				7DC9AA400000000000000086 /* TVFlightViewController.swift */,
+				7DC9AA400000000000000088 /* TVFlightScene.swift */,
+				7DC9AA400000000000000073 /* Info.plist */,
+			);
+			path = ScrappyDogTV;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -103,6 +138,23 @@
 			productReference = 7DC9AA400000000000000018 /* ScrappyDog.app */;
 			productType = "com.apple.product-type.application";
 		};
+		7DC9AA400000000000000077 /* ScrappyDogTV */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7DC9AA400000000000000081 /* Build configuration list for PBXNativeTarget "ScrappyDogTV" */;
+			buildPhases = (
+				7DC9AA400000000000000078 /* Sources */,
+				7DC9AA400000000000000080 /* Frameworks */,
+				7DC9AA400000000000000079 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ScrappyDogTV;
+			productName = ScrappyDogTV;
+			productReference = 7DC9AA400000000000000070 /* ScrappyDogTV.app */;
+			productType = "com.apple.product-type.application";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -114,6 +166,9 @@
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					7DC9AA400000000000000026 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					7DC9AA400000000000000077 = {
 						CreatedOnToolsVersion = 16.0;
 					};
 				};
@@ -135,6 +190,7 @@
 			projectRoot = "";
 			targets = (
 				7DC9AA400000000000000026 /* ScrappyDog */,
+				7DC9AA400000000000000077 /* ScrappyDogTV */,
 			);
 		};
 /* End PBXProject section */
@@ -147,6 +203,14 @@
 				7DC9AA400000000000000004 /* Assets.xcassets in Resources */,
 				7DC9AA400000000000000005 /* LaunchScreen.storyboard in Resources */,
 				7DC9AA400000000000000006 /* scrappy-redesign in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7DC9AA400000000000000079 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7DC9AA400000000000000066 /* scrappy-redesign in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -166,6 +230,18 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		7DC9AA400000000000000078 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7DC9AA400000000000000061 /* AppDelegate.swift in Sources */,
+				7DC9AA400000000000000062 /* TVHangarViewController.swift in Sources */,
+				7DC9AA400000000000000063 /* TVGameCatalog.swift in Sources */,
+				7DC9AA400000000000000085 /* TVFlightViewController.swift in Sources */,
+				7DC9AA400000000000000087 /* TVFlightScene.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
@@ -178,6 +254,7 @@
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				TVOS_DEPLOYMENT_TARGET = 16.0;
 			};
 			name = Debug;
 		};
@@ -189,6 +266,7 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
+				TVOS_DEPLOYMENT_TARGET = 16.0;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
@@ -209,6 +287,7 @@
 				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.ChristianAppEmpire.scrappydog;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -231,9 +310,60 @@
 				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.ChristianAppEmpire.scrappydog;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		7DC9AA400000000000000082 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 4;
+				DEVELOPMENT_TEAM = Z96AAJY9NG;
+				ENABLE_ON_DEMAND_RESOURCES = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ScrappyDogTV/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ChristianAppEmpire.scrappydog.tv;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = appletvos;
+				SUPPORTED_PLATFORMS = "appletvos appletvsimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				TVOS_DEPLOYMENT_TARGET = 16.0;
+			};
+			name = Debug;
+		};
+		7DC9AA400000000000000083 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 4;
+				DEVELOPMENT_TEAM = Z96AAJY9NG;
+				ENABLE_ON_DEMAND_RESOURCES = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ScrappyDogTV/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ChristianAppEmpire.scrappydog.tv;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = appletvos;
+				SUPPORTED_PLATFORMS = "appletvos appletvsimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				TVOS_DEPLOYMENT_TARGET = 16.0;
 			};
 			name = Release;
 		};
@@ -254,6 +384,15 @@
 			buildConfigurations = (
 				7DC9AA400000000000000034 /* Debug */,
 				7DC9AA400000000000000035 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7DC9AA400000000000000081 /* Build configuration list for PBXNativeTarget "ScrappyDogTV" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7DC9AA400000000000000082 /* Debug */,
+				7DC9AA400000000000000083 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

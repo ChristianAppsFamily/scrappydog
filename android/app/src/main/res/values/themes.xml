@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ScrappyDog" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:statusBarColor">#101D2D</item>
+        <item name="android:navigationBarColor">#101D2D</item>
+        <item name="android:windowBackground">#101D2D</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+</resources>

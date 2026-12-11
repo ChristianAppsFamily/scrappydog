@@ -514,3 +514,56 @@ body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after 
     min-height: 66px;
   }
 }
+
+/* iPad / large tablet landscape */
+@media (min-width: 900px) and (orientation: landscape) {
+  .hangar {
+    width: min(100%, 1180px);
+    padding: max(env(safe-area-inset-top), 18px) max(env(safe-area-inset-right), 40px)
+      max(env(safe-area-inset-bottom), 28px) max(env(safe-area-inset-left), 40px);
+  }
+  .brand { width: 248px; height: 88px; }
+  .departure { min-height: 340px; }
+  .departure h1 { font-size: clamp(3.2rem, 5.5vw, 4.8rem); }
+  .hero-dog { width: 34%; }
+  .route-card, .dog-card { min-height: 52px; }
+  .quiet-button, .practice-button { min-height: 48px; }
+  .primary-button { min-height: 54px; }
+  .panel-dialog { width: min(calc(100% - 48px), 520px); }
+}
+
+@media (min-width: 1100px) and (orientation: landscape) {
+  .hangar { width: min(100%, 1280px); }
+  .departure { min-height: 380px; }
+  .selection { gap: 18px; }
+  .route-grid, .dog-grid { gap: 10px; }
+}
+
+/* Apple TV / 10-foot UI */
+body.platform-tv .hangar {
+  width: min(100%, 1600px);
+  padding: 48px 64px 56px;
+}
+body.platform-tv .brand { width: 320px; height: 112px; }
+body.platform-tv .top-actions button,
+body.platform-tv .departure-actions button,
+body.platform-tv .flight-actions button,
+body.platform-tv .route-card,
+body.platform-tv .dog-card {
+  min-height: 64px;
+  font-size: 1.25rem;
+}
+body.platform-tv .primary-button { min-height: 72px; padding-inline: 36px; font-size: 1.35rem; }
+body.platform-tv .departure { min-height: 420px; }
+body.platform-tv .departure h1 { font-size: 4.5rem; }
+body.platform-tv .panel-dialog { width: min(72vw, 720px); padding: 36px; font-size: 1.2rem; }
+body.platform-tv .setting { min-height: 72px; font-size: 1.25rem; }
+body.platform-tv .iap-actions { display: none; }
+body.platform-tv .hud-panel,
+body.platform-tv .pause-button { min-height: 56px; font-size: 1.15rem; }
+body.platform-tv button:focus,
+body.platform-tv .route-card:focus,
+body.platform-tv .dog-card:focus {
+  outline: 4px solid var(--gold-light);
+  outline-offset: 4px;
+}

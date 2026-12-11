@@ -1,35 +1,55 @@
 # Scrappy Dog 2.0 (build 4)
 
-Native iOS shell with the bundled HTML5 game. Open the workspace in Xcode and run — no Metro or Node packager.
+Native shells around the shared HTML5 game in `scrappy-redesign/`. Open the Xcode workspace for iPhone/iPad/tvOS. Use the `android/` project for Google Play. No Metro or Node packager.
 
-## Run in Xcode
+## Platforms
 
-1. Open `ScrappyDog.xcworkspace` on your Mac (not the `.xcodeproj` alone).
-2. Select the **ScrappyDog** scheme.
-3. Choose an iPhone simulator or a connected iPhone.
-4. Press **Command-R**. The game assets are already inside the app.
+| Platform | Project | Notes |
+| --- | --- | --- |
+| iPhone + iPad | `ScrappyDog.xcworkspace` → **ScrappyDog** | Universal, landscape, AdMob + Remove Ads |
+| Apple TV | Same workspace → **ScrappyDogTV** | Native SpriteKit (no WKWebView on tvOS), remote controls, **no AdMob** |
+| Android | `android/` | WebView shell, AdMob + Play Billing Remove Ads |
 
-## Run on your iPhone
+## Run on iPhone / iPad (Xcode)
 
-1. Unlock the iPhone, connect it to the Mac, and trust the Mac when prompted.
-2. Enable Developer Mode on the phone if iOS asks.
+1. Open `ScrappyDog.xcworkspace`.
+2. Select the **ScrappyDog** scheme and an iPhone or iPad.
 3. Signing is Automatic with team **Christian App Empire LLC** (`Z96AAJY9NG`).
-4. Select your iPhone as the destination and press **Command-R**.
+4. Press **Command-R**.
 
-The app targets iOS 16+, landscape only, bundle id `com.ChristianAppEmpire.scrappydog`.
+Bundle id: `com.ChristianAppEmpire.scrappydog`. iPad App Store screenshot checklist: [docs/APP_STORE_IPAD.md](docs/APP_STORE_IPAD.md).
 
-[Apple’s guide to running apps on simulators and devices](https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices)
+## Run on Apple TV
 
-## Ads and Remove Ads
+1. Install the **tvOS** platform in Xcode (Settings → Platforms / Components), or run `xcodebuild -downloadPlatform tvOS`.
+2. Open `ScrappyDog.xcworkspace`.
+3. Select the **ScrappyDogTV** scheme and an Apple TV simulator or device.
+4. Press **Command-R**.
+5. Controls: **Select** / Play-Pause = flap or confirm, **Menu** = pause / back.
 
-- Free build shows a bottom AdMob banner on the home screen and an interstitial after a real flight ends.
-- Settings includes **Remove Ads** (non-consumable `com.ChristianAppEmpire.scrappydog.removeads`) and **Restore Purchases**.
-- Debug runs use Google test ad units. Release uses the live Scrappy Dog iOS units.
-- Local StoreKit testing uses `ios/ScrappyDog.storekit` attached to the scheme. Create the same product in App Store Connect (Apple ID `853865473`) before Sandbox or TestFlight purchases.
+tvOS has no public WebKit, so TV is a native SpriteKit flight that reuses the shared art. No AdMob. Details: [docs/APP_STORE_TV.md](docs/APP_STORE_TV.md).
 
-## TestFlight through Expo EAS (optional)
+## Run on Android
 
-The folder still has Expo project metadata for cloud builds. Local device testing does not need it.
+```sh
+cd android
+./gradlew :app:assembleDebug
+```
+
+Install the debug APK from `android/app/build/outputs/apk/debug/`. Or open `android/` in Android Studio and Run.
+
+Package: `com.christianappempire.scrappydog`.  
+Play product: `com.christianappempire.scrappydog.removeads` (create in Play Console).
+
+Game assets are copied from `scrappy-redesign/` into the APK on each build.
+
+## Ads and Remove Ads (phone / tablet)
+
+- **iOS:** banner + interstitial; Settings → Remove Ads (`com.ChristianAppEmpire.scrappydog.removeads`). Local StoreKit: `ios/ScrappyDog.storekit`.
+- **Android:** same placement; Debug uses Google test units; Release uses live Android units. Play Billing for Remove Ads.
+- Practice flights skip interstitials. Banner hides during flight.
+
+## TestFlight through Expo EAS (optional, iOS only)
 
 ```sh
 npx --yes eas-cli@28.2.0 login

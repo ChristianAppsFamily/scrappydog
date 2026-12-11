@@ -110,6 +110,11 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
     }
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        let platform = UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "ios"
+        webView.evaluateJavaScript(
+            "window.scrappySetPlatform && window.scrappySetPlatform('\(platform)');",
+            completionHandler: nil
+        )
         sendGameActivity()
         pushHostState()
     }

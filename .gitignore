@@ -6,6 +6,10 @@ DerivedData/
 build/
 Builds/
 .swiftpm/
+.jdk/
+.android-sdk/
+android/local.properties
+android/app/src/main/assets/scrappy-redesign/
 xcuserdata/
 *.xcuserstate
 *.ipa
