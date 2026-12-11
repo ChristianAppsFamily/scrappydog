@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101d2d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Scrappy Dog">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Fly with Scrappy Dog through five city routes and Alphabet City.">
+  <title>Scrappy Dog</title>
+  <link rel="icon" href="assets/DogBreeds/1/hero0001.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="assets/home/app-icon.png">
+  <link rel="manifest" href="scrappy.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="hangar" id="home">
+    <header class="topbar">
+      <img class="brand" src="assets/common/title_main.png" alt="Scrappy Dog">
+      <div class="top-actions">
+        <button type="button" class="quiet-button" id="help-button">How to fly</button>
+        <button type="button" class="quiet-button" id="settings-button">
+          <span class="sliders-icon" aria-hidden="true"></span> Settings
+        </button>
+      </div>
+    </header>
+
+    <section class="departure" aria-labelledby="route-name">
+      <div class="scenery" aria-hidden="true">
+        <img id="sky" src="assets/Level/1/background.png" alt="">
+        <div class="scenery-city">
+          <img id="skyline" src="assets/Level/1/midground.png" alt="">
+          <img id="foreground" src="assets/Level/1/frontground.png" alt="">
+        </div>
+      </div>
+      <div class="departure-shade"></div>
+      <div class="hero-dog" aria-hidden="true">
+        <img id="featured-dog" src="assets/home/scrappy-dog.png" alt="">
+      </div>
+      <div class="departure-copy">
+        <p id="pilot-name" class="pilot-name">Scrappy Dog</p>
+        <h1 id="route-name">New York</h1>
+        <p id="route-stats" class="route-stats">Collect bones along the skyline.</p>
+        <div class="departure-actions">
+          <button type="button" class="primary-button" id="fly-button">
+            <span class="play-icon" aria-hidden="true"></span> Fly now
+          </button>
+          <button type="button" class="practice-button" id="practice-button">Practice</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="selection">
+      <section class="selection-panel" aria-labelledby="routes-title">
+        <div class="section-title">
+          <h2 id="routes-title">Routes</h2>
+          <span id="route-count">0 of 6 cleared</span>
+        </div>
+        <div class="route-grid" id="route-grid"></div>
+      </section>
+      <section class="selection-panel" aria-labelledby="dogs-title">
+        <div class="section-title">
+          <h2 id="dogs-title">Dogs</h2>
+        </div>
+        <div class="dog-grid" id="dog-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <section class="flight-view" id="flight-view" aria-label="Flight game" hidden>
+    <div class="flight-frame">
+      <canvas id="flight-canvas" aria-label="Flight area. Tap, click, or press Space to flap."></canvas>
+      <div class="flight-hud">
+        <div class="hud-panel hud-route">
+          <span id="hud-route"></span>
+          <strong id="hud-score">0</strong>
+          <span id="hud-bones">0 bones</span>
+        </div>
+        <div class="hud-progress">
+          <div id="route-progress" class="progress-track" role="progressbar" aria-label="Route progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="progress-fill"></div>
+          </div>
+          <span id="hud-hearts" aria-label="3 hearts"></span>
+          <span id="hud-shield" hidden>Shield</span>
+          <span id="hud-surge" hidden>Speeding up</span>
+        </div>
+        <button type="button" class="hud-panel pause-button" id="pause-button" aria-label="Pause">
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="flight-overlay" id="flight-overlay">
+        <section class="flight-card" aria-labelledby="flight-title">
+          <h2 id="flight-title">Ready to fly?</h2>
+          <p id="flight-message"></p>
+          <dl id="flight-results" class="flight-results" hidden></dl>
+          <div class="flight-actions">
+            <button type="button" class="primary-button" id="flight-primary">Take off</button>
+            <button type="button" class="quiet-button" id="home-button">Back to routes</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <dialog id="help-dialog" class="panel-dialog" aria-labelledby="help-title">
+    <form method="dialog">
+      <h2 id="help-title">How to fly</h2>
+      <ul>
+        <li>Tap or click the play area, or press <kbd>Space</kbd> or <kbd>↑</kbd>, to flap. Let go to glide down.</li>
+        <li>Weave between obstacles and collect bones. A glowing bone gives you a temporary shield.</li>
+        <li>Finish a route to earn bronze. Collect 12 bones for silver or 24 for gold. Alphabet City counts apples and letters.</li>
+        <li>Practice slows the route and turns off damage and score saving. Baby Mode keeps normal speed with damage off. Use the pause button or press <kbd>Esc</kbd> any time.</li>
+      </ul>
+      <button type="submit" class="primary-button">Got it</button>
+    </form>
+  </dialog>
+
+  <dialog id="settings-dialog" class="panel-dialog" aria-labelledby="settings-title">
+    <form method="dialog">
+      <h2 id="settings-title">Settings</h2>
+      <label class="setting"><span>Music</span><input type="checkbox" id="music-setting" role="switch"></label>
+      <label class="setting"><span>Sound effects</span><input type="checkbox" id="effects-setting" role="switch"></label>
+      <label class="setting"><span>Reduced motion</span><input type="checkbox" id="motion-setting" role="switch"></label>
+      <label class="setting"><span>Baby Mode <small>Collision assist</small></span><input type="checkbox" id="assist-setting" role="switch"></label>
+      <button type="submit" class="primary-button">Done</button>
+    </form>
+  </dialog>
+</body>
+</html>

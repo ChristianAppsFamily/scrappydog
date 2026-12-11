@@ -1,0 +1,21 @@
+# Local builds and per-user settings
+.DS_Store
+node_modules/
+.expo/
+DerivedData/
+build/
+Builds/
+xcuserdata/
+*.xcuserstate
+*.ipa
+*.apk
+*.xcarchive
+
+# Signing credentials and local environment
+credentials.json
+.env
+.env.*
+!.env.example
+*.p8
+*.p12
+*.mobileprovision

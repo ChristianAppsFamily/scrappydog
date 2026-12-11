@@ -1,0 +1,2 @@
+# Preserve the original asset bytes on every platform.
+scrappy-redesign/assets/** -text

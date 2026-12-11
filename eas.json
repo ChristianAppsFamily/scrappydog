@@ -1,0 +1,26 @@
+{
+  "cli": {
+    "version": ">= 28.2.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "testflight": {
+      "distribution": "store",
+      "environment": "preview",
+      "autoIncrement": true,
+      "ios": {
+        "scheme": "ScrappyDog",
+        "buildConfiguration": "Release",
+        "image": "macos-tahoe-26.4-xcode-26.4",
+        "config": "testflight.yml"
+      }
+    }
+  },
+  "submit": {
+    "testflight": {
+      "ios": {
+        "ascAppId": "853865473"
+      }
+    }
+  }
+}

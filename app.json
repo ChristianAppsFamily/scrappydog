@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "Scrappy Dog",
+    "slug": "scrappy-dog",
+    "owner": "christappsfamily",
+    "version": "2.0",
+    "platforms": [
+      "ios"
+    ],
+    "ios": {
+      "bundleIdentifier": "com.ChristianAppEmpire.scrappydog"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "ef390429-916f-4d76-8fcd-eb5c588befca"
+      }
+    }
+  }
+}

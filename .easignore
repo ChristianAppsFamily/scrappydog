@@ -1,0 +1,17 @@
+/*
+!/.easignore
+!/.eas
+!/app.json
+!/eas.json
+!/package.json
+!/package-lock.json
+!/ios
+!/scrappy-redesign
+
+**/.DS_Store
+**/xcuserdata/
+**/xcshareddata/WorkspaceSettings.xcsettings
+**/credentials.json
+**/*.p8
+**/*.p12
+**/*.mobileprovision

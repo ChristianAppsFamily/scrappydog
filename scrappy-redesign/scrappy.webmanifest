@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Scrappy Dog",
+  "short_name": "Scrappy Dog",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0b1624",
+  "theme_color": "#101d2d",
+  "icons": [
+    {
+      "src": "assets/home/app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
