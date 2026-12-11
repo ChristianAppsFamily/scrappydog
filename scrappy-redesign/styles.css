@@ -390,6 +390,25 @@ img { display: block; max-width: 100%; }
 .panel-dialog ul { color: #d0e1ee; padding-left: 1.25em; }
 .panel-dialog li { margin-block: 9px; line-height: 1.44; }
 .panel-dialog .primary-button { margin-top: 10px; }
+.iap-actions {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 4px;
+  padding-top: 12px;
+  border-top: 1px solid #34485e;
+}
+.iap-actions .primary-button,
+.iap-actions .quiet-button {
+  width: 100%;
+  justify-content: center;
+}
+.iap-status {
+  margin: 0;
+  color: var(--gold-light);
+  font-size: .92rem;
+  line-height: 1.35;
+  text-align: center;
+}
 .setting {
   display: flex;
   justify-content: space-between;

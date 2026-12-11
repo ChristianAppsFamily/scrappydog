@@ -36,6 +36,41 @@ const canvas = byId("flight-canvas");
 const helpDialog = byId("help-dialog");
 const settingsDialog = byId("settings-dialog");
 const hudProgress = byId("route-progress");
+const removeAdsButton = byId("remove-ads-button");
+const restorePurchasesButton = byId("restore-purchases-button");
+const iapStatus = byId("iap-status");
+const iapActions = byId("iap-actions");
+
+function postHost(payload) {
+  try {
+    window.webkit?.messageHandlers?.scrappy?.postMessage(payload);
+  } catch {
+    // Browser preview has no native host bridge.
+  }
+}
+
+function applyHostState(detail = window.__scrappyHost) {
+  if (!detail || !iapActions) return;
+  const removed = Boolean(detail.adsRemoved);
+  const price = detail.removeAdsPrice || "$2.99";
+  removeAdsButton.hidden = removed;
+  restorePurchasesButton.hidden = removed;
+  iapStatus.hidden = !removed;
+  if (!removed) {
+    removeAdsButton.textContent = `Remove Ads · ${price}`;
+    removeAdsButton.disabled = false;
+    restorePurchasesButton.disabled = false;
+  }
+  if (detail.status === "purchased" || detail.status === "restored") {
+    iapStatus.hidden = false;
+    iapStatus.textContent = removed
+      ? "Ads removed. Thanks for supporting Scrappy Dog."
+      : "No previous purchase found.";
+  } else if (typeof detail.status === "string" && detail.status !== "cancelled" && detail.status !== "none") {
+    iapStatus.hidden = false;
+    iapStatus.textContent = detail.status;
+  }
+}
 
 function loadSave() {
   let saved;
@@ -309,6 +344,7 @@ function showResult({ completed, bones, score }) {
   const stats = [["Score", number.format(score)], [run.route.item === "bone" ? "Bones" : "Pickups", number.format(bones)]];
   if (scored && medal) stats.push(["Medal", medalNames[medal]]);
   setOverlay(title, message, "Fly again", stats);
+  postHost({ type: "flightEnded", practice: Boolean(run.practice) });
 }
 
 const flight = createFlight(canvas, { onUpdate: updateHud, onFinish: showResult, onSound: playSound });
@@ -322,6 +358,7 @@ async function launch(practice, { autoStart = false } = {}) {
   playSound("button");
   home.hidden = true;
   flightView.hidden = false;
+  postHost({ type: "phase", value: "flight" });
   window.scrollTo(0, 0);
   byId("hud-route").textContent = run.practice ? `${route.name} · Practice` : run.assist ? `${route.name} · Baby Mode` : route.name;
   updateHud({ bones: 0, score: 0, progress: 0, hearts: practice || run.assist ? null : 3 });
@@ -370,6 +407,7 @@ function goHome() {
   run = null;
   flightView.hidden = true;
   home.hidden = false;
+  postHost({ type: "phase", value: "home" });
   renderHome();
   syncMusic();
   lastLaunchButton.focus({ preventScroll: true });
@@ -446,8 +484,24 @@ byId("help-button").addEventListener("click", () => {
 });
 byId("settings-button").addEventListener("click", () => {
   playSound("button");
+  applyHostState();
   settingsDialog.showModal();
 });
+removeAdsButton?.addEventListener("click", () => {
+  playSound("button");
+  removeAdsButton.disabled = true;
+  restorePurchasesButton.disabled = true;
+  postHost({ type: "purchaseRemoveAds" });
+});
+restorePurchasesButton?.addEventListener("click", () => {
+  playSound("button");
+  removeAdsButton.disabled = true;
+  restorePurchasesButton.disabled = true;
+  postHost({ type: "restorePurchases" });
+});
+window.addEventListener("scrappy:host", (event) => applyHostState(event.detail));
+postHost({ type: "ready" });
+applyHostState();
 for (const key of ["music", "effects", "motion", "assist"]) {
   const setting = byId(`${key}-setting`);
   setting.checked = save[key];

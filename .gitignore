@@ -5,6 +5,7 @@ node_modules/
 DerivedData/
 build/
 Builds/
+.swiftpm/
 xcuserdata/
 *.xcuserstate
 *.ipa

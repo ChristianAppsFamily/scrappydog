@@ -1,217 +1,283 @@
 // !$*UTF8*$!
 {
-    archiveVersion = 1;
-    classes = {};
-    objectVersion = 56;
-    objects = {
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
 
 /* Begin PBXBuildFile section */
-        7DC9AA400000000000000001 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DC9AA400000000000000011 /* AppDelegate.swift */; };
-        7DC9AA400000000000000002 /* GameViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DC9AA400000000000000012 /* GameViewController.swift */; };
-        7DC9AA400000000000000003 /* BundledGameSchemeHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DC9AA400000000000000013 /* BundledGameSchemeHandler.swift */; };
-        7DC9AA400000000000000004 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7DC9AA400000000000000014 /* Assets.xcassets */; };
-        7DC9AA400000000000000005 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 7DC9AA400000000000000015 /* LaunchScreen.storyboard */; };
-        7DC9AA400000000000000006 /* scrappy-redesign in Resources */ = {isa = PBXBuildFile; fileRef = 7DC9AA400000000000000017 /* scrappy-redesign */; };
+		7DC9AA400000000000000001 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DC9AA400000000000000011 /* AppDelegate.swift */; };
+		7DC9AA400000000000000002 /* GameViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DC9AA400000000000000012 /* GameViewController.swift */; };
+		7DC9AA400000000000000003 /* BundledGameSchemeHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DC9AA400000000000000013 /* BundledGameSchemeHandler.swift */; };
+		7DC9AA400000000000000004 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7DC9AA400000000000000014 /* Assets.xcassets */; };
+		7DC9AA400000000000000005 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 7DC9AA400000000000000015 /* LaunchScreen.storyboard */; };
+		7DC9AA400000000000000006 /* scrappy-redesign in Resources */ = {isa = PBXBuildFile; fileRef = 7DC9AA400000000000000017 /* scrappy-redesign */; };
+		7DC9AA400000000000000041 /* AdsConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DC9AA400000000000000042 /* AdsConfig.swift */; };
+		7DC9AA400000000000000043 /* AdsController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DC9AA400000000000000044 /* AdsController.swift */; };
+		7DC9AA400000000000000045 /* PurchaseController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DC9AA400000000000000046 /* PurchaseController.swift */; };
+		7DC9AA400000000000000047 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 7DC9AA400000000000000048 /* GoogleMobileAds */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-        7DC9AA400000000000000011 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
-        7DC9AA400000000000000012 /* GameViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameViewController.swift; sourceTree = "<group>"; };
-        7DC9AA400000000000000013 /* BundledGameSchemeHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BundledGameSchemeHandler.swift; sourceTree = "<group>"; };
-        7DC9AA400000000000000014 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-        7DC9AA400000000000000015 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
-        7DC9AA400000000000000016 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-        7DC9AA400000000000000017 /* scrappy-redesign */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "scrappy-redesign"; path = "../scrappy-redesign"; sourceTree = SOURCE_ROOT; };
-        7DC9AA400000000000000018 /* ScrappyDog.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ScrappyDog.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7DC9AA400000000000000011 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		7DC9AA400000000000000012 /* GameViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameViewController.swift; sourceTree = "<group>"; };
+		7DC9AA400000000000000013 /* BundledGameSchemeHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BundledGameSchemeHandler.swift; sourceTree = "<group>"; };
+		7DC9AA400000000000000014 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		7DC9AA400000000000000015 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
+		7DC9AA400000000000000016 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		7DC9AA400000000000000017 /* scrappy-redesign */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "scrappy-redesign"; path = "../scrappy-redesign"; sourceTree = SOURCE_ROOT; };
+		7DC9AA400000000000000018 /* ScrappyDog.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ScrappyDog.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7DC9AA400000000000000042 /* AdsConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdsConfig.swift; sourceTree = "<group>"; };
+		7DC9AA400000000000000044 /* AdsController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdsController.swift; sourceTree = "<group>"; };
+		7DC9AA400000000000000046 /* PurchaseController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseController.swift; sourceTree = "<group>"; };
+		7DC9AA400000000000000049 /* ScrappyDog.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = ScrappyDog.storekit; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-        7DC9AA400000000000000023 /* Frameworks */ = {
-            isa = PBXFrameworksBuildPhase;
-            buildActionMask = 2147483647;
-            files = ();
-            runOnlyForDeploymentPostprocessing = 0;
-        };
+		7DC9AA400000000000000023 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7DC9AA400000000000000047 /* GoogleMobileAds in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-        7DC9AA400000000000000020 = {
-            isa = PBXGroup;
-            children = (
-                7DC9AA400000000000000021 /* ScrappyDog */,
-                7DC9AA400000000000000017 /* scrappy-redesign */,
-                7DC9AA400000000000000022 /* Products */,
-            );
-            sourceTree = "<group>";
-        };
-        7DC9AA400000000000000021 /* ScrappyDog */ = {
-            isa = PBXGroup;
-            children = (
-                7DC9AA400000000000000011 /* AppDelegate.swift */,
-                7DC9AA400000000000000012 /* GameViewController.swift */,
-                7DC9AA400000000000000013 /* BundledGameSchemeHandler.swift */,
-                7DC9AA400000000000000014 /* Assets.xcassets */,
-                7DC9AA400000000000000015 /* LaunchScreen.storyboard */,
-                7DC9AA400000000000000016 /* Info.plist */,
-            );
-            path = ScrappyDog;
-            sourceTree = "<group>";
-        };
-        7DC9AA400000000000000022 /* Products */ = {
-            isa = PBXGroup;
-            children = (7DC9AA400000000000000018 /* ScrappyDog.app */,);
-            name = Products;
-            sourceTree = "<group>";
-        };
+		7DC9AA400000000000000020 = {
+			isa = PBXGroup;
+			children = (
+				7DC9AA400000000000000021 /* ScrappyDog */,
+				7DC9AA400000000000000017 /* scrappy-redesign */,
+				7DC9AA400000000000000049 /* ScrappyDog.storekit */,
+				7DC9AA400000000000000022 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		7DC9AA400000000000000021 /* ScrappyDog */ = {
+			isa = PBXGroup;
+			children = (
+				7DC9AA400000000000000011 /* AppDelegate.swift */,
+				7DC9AA400000000000000012 /* GameViewController.swift */,
+				7DC9AA400000000000000013 /* BundledGameSchemeHandler.swift */,
+				7DC9AA400000000000000042 /* AdsConfig.swift */,
+				7DC9AA400000000000000044 /* AdsController.swift */,
+				7DC9AA400000000000000046 /* PurchaseController.swift */,
+				7DC9AA400000000000000014 /* Assets.xcassets */,
+				7DC9AA400000000000000015 /* LaunchScreen.storyboard */,
+				7DC9AA400000000000000016 /* Info.plist */,
+			);
+			path = ScrappyDog;
+			sourceTree = "<group>";
+		};
+		7DC9AA400000000000000022 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				7DC9AA400000000000000018 /* ScrappyDog.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-        7DC9AA400000000000000026 /* ScrappyDog */ = {
-            isa = PBXNativeTarget;
-            buildConfigurationList = 7DC9AA400000000000000031 /* Build configuration list for PBXNativeTarget "ScrappyDog" */;
-            buildPhases = (
-                7DC9AA400000000000000024 /* Sources */,
-                7DC9AA400000000000000023 /* Frameworks */,
-                7DC9AA400000000000000025 /* Resources */,
-            );
-            buildRules = ();
-            dependencies = ();
-            name = ScrappyDog;
-            productName = ScrappyDog;
-            productReference = 7DC9AA400000000000000018 /* ScrappyDog.app */;
-            productType = "com.apple.product-type.application";
-        };
+		7DC9AA400000000000000026 /* ScrappyDog */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7DC9AA400000000000000031 /* Build configuration list for PBXNativeTarget "ScrappyDog" */;
+			buildPhases = (
+				7DC9AA400000000000000024 /* Sources */,
+				7DC9AA400000000000000023 /* Frameworks */,
+				7DC9AA400000000000000025 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ScrappyDog;
+			packageProductDependencies = (
+				7DC9AA400000000000000048 /* GoogleMobileAds */,
+			);
+			productName = ScrappyDog;
+			productReference = 7DC9AA400000000000000018 /* ScrappyDog.app */;
+			productType = "com.apple.product-type.application";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-        7DC9AA400000000000000027 /* Project object */ = {
-            isa = PBXProject;
-            attributes = {
-                BuildIndependentTargetsInParallel = 1;
-                LastSwiftUpdateCheck = 1600;
-                LastUpgradeCheck = 1600;
-                TargetAttributes = {
-                    7DC9AA400000000000000026 = {
-                        CreatedOnToolsVersion = 16.0;
-                    };
-                };
-            };
-            buildConfigurationList = 7DC9AA400000000000000030 /* Build configuration list for PBXProject "ScrappyDog" */;
-            compatibilityVersion = "Xcode 14.0";
-            developmentRegion = en;
-            hasScannedForEncodings = 0;
-            knownRegions = (en, Base,);
-            mainGroup = 7DC9AA400000000000000020;
-            productRefGroup = 7DC9AA400000000000000022 /* Products */;
-            projectDirPath = "";
-            projectRoot = "";
-            targets = (7DC9AA400000000000000026 /* ScrappyDog */,);
-        };
+		7DC9AA400000000000000027 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					7DC9AA400000000000000026 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = 7DC9AA400000000000000030 /* Build configuration list for PBXProject "ScrappyDog" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 7DC9AA400000000000000020;
+			packageReferences = (
+				7DC9AA400000000000000050 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */,
+			);
+			productRefGroup = 7DC9AA400000000000000022 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				7DC9AA400000000000000026 /* ScrappyDog */,
+			);
+		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-        7DC9AA400000000000000025 /* Resources */ = {
-            isa = PBXResourcesBuildPhase;
-            buildActionMask = 2147483647;
-            files = (
-                7DC9AA400000000000000004 /* Assets.xcassets in Resources */,
-                7DC9AA400000000000000005 /* LaunchScreen.storyboard in Resources */,
-                7DC9AA400000000000000006 /* scrappy-redesign in Resources */,
-            );
-            runOnlyForDeploymentPostprocessing = 0;
-        };
+		7DC9AA400000000000000025 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7DC9AA400000000000000004 /* Assets.xcassets in Resources */,
+				7DC9AA400000000000000005 /* LaunchScreen.storyboard in Resources */,
+				7DC9AA400000000000000006 /* scrappy-redesign in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-        7DC9AA400000000000000024 /* Sources */ = {
-            isa = PBXSourcesBuildPhase;
-            buildActionMask = 2147483647;
-            files = (
-                7DC9AA400000000000000001 /* AppDelegate.swift in Sources */,
-                7DC9AA400000000000000002 /* GameViewController.swift in Sources */,
-                7DC9AA400000000000000003 /* BundledGameSchemeHandler.swift in Sources */,
-            );
-            runOnlyForDeploymentPostprocessing = 0;
-        };
+		7DC9AA400000000000000024 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7DC9AA400000000000000001 /* AppDelegate.swift in Sources */,
+				7DC9AA400000000000000002 /* GameViewController.swift in Sources */,
+				7DC9AA400000000000000003 /* BundledGameSchemeHandler.swift in Sources */,
+				7DC9AA400000000000000041 /* AdsConfig.swift in Sources */,
+				7DC9AA400000000000000043 /* AdsController.swift in Sources */,
+				7DC9AA400000000000000045 /* PurchaseController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-        7DC9AA400000000000000032 /* Debug */ = {
-            isa = XCBuildConfiguration;
-            buildSettings = {
-                CLANG_ENABLE_MODULES = YES;
-                DEBUG_INFORMATION_FORMAT = dwarf;
-                IPHONEOS_DEPLOYMENT_TARGET = 16.0;
-                SDKROOT = iphoneos;
-                SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
-                SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-            };
-            name = Debug;
-        };
-        7DC9AA400000000000000033 /* Release */ = {
-            isa = XCBuildConfiguration;
-            buildSettings = {
-                CLANG_ENABLE_MODULES = YES;
-                DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-                IPHONEOS_DEPLOYMENT_TARGET = 16.0;
-                SDKROOT = iphoneos;
-                SWIFT_COMPILATION_MODE = wholemodule;
-                VALIDATE_PRODUCT = YES;
-            };
-            name = Release;
-        };
-        7DC9AA400000000000000034 /* Debug */ = {
-            isa = XCBuildConfiguration;
-            buildSettings = {
-                ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-                CODE_SIGN_STYLE = Automatic;
-                CURRENT_PROJECT_VERSION = 4;
-                GENERATE_INFOPLIST_FILE = NO;
-                INFOPLIST_FILE = ScrappyDog/Info.plist;
-                LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
-                MARKETING_VERSION = 2.0;
-                PRODUCT_BUNDLE_IDENTIFIER = com.ChristianAppEmpire.scrappydog;
-                PRODUCT_NAME = "$(TARGET_NAME)";
-                SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-                SWIFT_VERSION = 5.0;
-                TARGETED_DEVICE_FAMILY = "1,2";
-            };
-            name = Debug;
-        };
-        7DC9AA400000000000000035 /* Release */ = {
-            isa = XCBuildConfiguration;
-            buildSettings = {
-                ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-                CODE_SIGN_STYLE = Automatic;
-                CURRENT_PROJECT_VERSION = 4;
-                GENERATE_INFOPLIST_FILE = NO;
-                INFOPLIST_FILE = ScrappyDog/Info.plist;
-                LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
-                MARKETING_VERSION = 2.0;
-                PRODUCT_BUNDLE_IDENTIFIER = com.ChristianAppEmpire.scrappydog;
-                PRODUCT_NAME = "$(TARGET_NAME)";
-                SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-                SWIFT_VERSION = 5.0;
-                TARGETED_DEVICE_FAMILY = "1,2";
-            };
-            name = Release;
-        };
+		7DC9AA400000000000000032 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		7DC9AA400000000000000033 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		7DC9AA400000000000000034 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 4;
+				DEVELOPMENT_TEAM = Z96AAJY9NG;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ScrappyDog/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ChristianAppEmpire.scrappydog;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		7DC9AA400000000000000035 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 4;
+				DEVELOPMENT_TEAM = Z96AAJY9NG;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ScrappyDog/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ChristianAppEmpire.scrappydog;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-        7DC9AA400000000000000030 /* Build configuration list for PBXProject "ScrappyDog" */ = {
-            isa = XCConfigurationList;
-            buildConfigurations = (7DC9AA400000000000000032 /* Debug */, 7DC9AA400000000000000033 /* Release */,);
-            defaultConfigurationIsVisible = 0;
-            defaultConfigurationName = Release;
-        };
-        7DC9AA400000000000000031 /* Build configuration list for PBXNativeTarget "ScrappyDog" */ = {
-            isa = XCConfigurationList;
-            buildConfigurations = (7DC9AA400000000000000034 /* Debug */, 7DC9AA400000000000000035 /* Release */,);
-            defaultConfigurationIsVisible = 0;
-            defaultConfigurationName = Release;
-        };
+		7DC9AA400000000000000030 /* Build configuration list for PBXProject "ScrappyDog" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7DC9AA400000000000000032 /* Debug */,
+				7DC9AA400000000000000033 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7DC9AA400000000000000031 /* Build configuration list for PBXNativeTarget "ScrappyDog" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7DC9AA400000000000000034 /* Debug */,
+				7DC9AA400000000000000035 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
-    };
-    rootObject = 7DC9AA400000000000000027 /* Project object */;
+
+/* Begin XCRemoteSwiftPackageReference section */
+		7DC9AA400000000000000050 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/swift-package-manager-google-mobile-ads.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		7DC9AA400000000000000048 /* GoogleMobileAds */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7DC9AA400000000000000050 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */;
+			productName = GoogleMobileAds;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 7DC9AA400000000000000027 /* Project object */;
 }

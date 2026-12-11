@@ -1,19 +1,30 @@
 import UIKit
 import WebKit
 
-final class GameViewController: UIViewController, WKNavigationDelegate {
+final class GameViewController: UIViewController, WKNavigationDelegate, WKScriptMessageHandler {
     private var webView: WKWebView!
     private var gameIsActive = false
+    private var adsController: AdsController!
+    private let purchases = PurchaseController()
+    private lazy var scriptProxy = WeakScriptMessageHandler(target: self)
 
     override var prefersStatusBarHidden: Bool { true }
     override var prefersHomeIndicatorAutoHidden: Bool { true }
     override var supportedInterfaceOrientations: UIInterfaceOrientationMask { .landscape }
 
+    deinit {
+        webView?.configuration.userContentController.removeScriptMessageHandler(forName: "scrappy")
+    }
+
     override func loadView() {
+        let root = UIView(frame: .zero)
+        root.backgroundColor = UIColor(red: 16.0 / 255, green: 29.0 / 255, blue: 45.0 / 255, alpha: 1)
+
         let configuration = WKWebViewConfiguration()
         configuration.websiteDataStore = .default()
         configuration.allowsInlineMediaPlayback = true
         configuration.mediaTypesRequiringUserActionForPlayback = []
+        configuration.userContentController.add(scriptProxy, name: "scrappy")
 
         let bundleRoot = Bundle.main.resourceURL ?? Bundle.main.bundleURL
         let gameRoot = bundleRoot.appendingPathComponent("scrappy-redesign", isDirectory: true)
@@ -25,16 +36,32 @@ final class GameViewController: UIViewController, WKNavigationDelegate {
         let webView = WKWebView(frame: .zero, configuration: configuration)
         webView.navigationDelegate = self
         webView.isOpaque = false
-        webView.backgroundColor = UIColor(red: 16.0 / 255, green: 29.0 / 255, blue: 45.0 / 255, alpha: 1)
+        webView.backgroundColor = root.backgroundColor
         webView.scrollView.contentInsetAdjustmentBehavior = .never
         webView.scrollView.bounces = false
         webView.allowsLinkPreview = false
+        webView.translatesAutoresizingMaskIntoConstraints = false
         self.webView = webView
-        view = webView
+
+        adsController = AdsController(host: self)
+        root.addSubview(webView)
+        adsController.attach(
+            to: root,
+            above: root.safeAreaLayoutGuide.bottomAnchor,
+            webView: webView
+        )
+        view = root
     }
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        purchases.onEntitlementsChanged = { [weak self] removed in
+            self?.applyAdsRemoved(removed)
+        }
+        purchases.start()
+        if !purchases.adsRemoved {
+            adsController.startIfNeeded()
+        }
         loadGame()
     }
 
@@ -42,6 +69,33 @@ final class GameViewController: UIViewController, WKNavigationDelegate {
         gameIsActive = active
         if isViewLoaded {
             sendGameActivity()
+        }
+    }
+
+    func userContentController(
+        _ userContentController: WKUserContentController,
+        didReceive message: WKScriptMessage
+    ) {
+        guard message.name == "scrappy",
+              let body = message.body as? [String: Any],
+              let type = body["type"] as? String
+        else { return }
+
+        switch type {
+        case "ready":
+            pushHostState()
+        case "phase":
+            let value = body["value"] as? String
+            adsController.setHomeVisible(value != "flight")
+        case "flightEnded":
+            let practice = body["practice"] as? Bool ?? false
+            adsController.showInterstitialAfterFlight(practice: practice)
+        case "purchaseRemoveAds":
+            Task { await handlePurchase() }
+        case "restorePurchases":
+            Task { await handleRestore() }
+        default:
+            break
         }
     }
 
@@ -57,6 +111,7 @@ final class GameViewController: UIViewController, WKNavigationDelegate {
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         sendGameActivity()
+        pushHostState()
     }
 
     func webView(
@@ -90,5 +145,56 @@ final class GameViewController: UIViewController, WKNavigationDelegate {
     private func sendGameActivity() {
         let event = gameIsActive ? "scrappy:resume" : "scrappy:pause"
         webView.evaluateJavaScript("window.dispatchEvent(new Event('\(event)'));", completionHandler: nil)
+    }
+
+    private func applyAdsRemoved(_ removed: Bool) {
+        adsController.setAdsRemoved(removed)
+        if !removed {
+            adsController.startIfNeeded()
+        }
+        pushHostState()
+    }
+
+    private func handlePurchase() async {
+        let ok = await purchases.purchaseRemoveAds()
+        pushHostState(status: ok ? "purchased" : (purchases.lastErrorMessage ?? "cancelled"))
+    }
+
+    private func handleRestore() async {
+        let ok = await purchases.restore()
+        pushHostState(status: ok ? "restored" : (purchases.lastErrorMessage ?? "none"))
+    }
+
+    private func pushHostState(status: String? = nil) {
+        let price = purchases.removeAdsDisplayPrice
+            .replacingOccurrences(of: "\\", with: "\\\\")
+            .replacingOccurrences(of: "'", with: "\\'")
+        let statusJS = status.map {
+            "'\($0.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "'", with: "\\'"))'"
+        } ?? "null"
+        let script = """
+        window.__scrappyHost = {
+          adsRemoved: \(purchases.adsRemoved ? "true" : "false"),
+          removeAdsPrice: '\(price)',
+          status: \(statusJS)
+        };
+        window.dispatchEvent(new CustomEvent('scrappy:host', { detail: window.__scrappyHost }));
+        """
+        webView.evaluateJavaScript(script, completionHandler: nil)
+    }
+}
+
+private final class WeakScriptMessageHandler: NSObject, WKScriptMessageHandler {
+    weak var target: WKScriptMessageHandler?
+
+    init(target: WKScriptMessageHandler) {
+        self.target = target
+    }
+
+    func userContentController(
+        _ userContentController: WKUserContentController,
+        didReceive message: WKScriptMessage
+    ) {
+        target?.userContentController(userContentController, didReceive: message)
     }
 }

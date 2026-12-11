@@ -1,0 +1,34 @@
+{
+  "identifier" : "ScrappyDogLocalStore",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "2.99",
+      "familyShareable" : false,
+      "internalID" : "SCRAPPYREMOVEADS001",
+      "localizations" : [
+        {
+          "description" : "Remove all advertisements from Scrappy Dog.",
+          "displayName" : "Remove Ads",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.ChristianAppEmpire.scrappydog.removeads",
+      "referenceName" : "Remove Ads",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_applicationInternalID" : "853865473",
+    "_developerTeamID" : "Z96AAJY9NG"
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}
